@@ -15,8 +15,11 @@ import { Input } from '../../components/ui/Input';
 import { Select } from '../../components/ui/Select';
 import { recordingStore } from '../../services/recordingStore';
 import { storage } from '../../mocks/storage';
+<<<<<<< HEAD
 import { authService } from '../../services/authService';
 import { apiClient } from '../../services/apiClient';
+=======
+>>>>>>> aa52cd6be43017eea85b92e3b033bc33873e5cc7
 
 export function SettingsPage() {
   const [therapistName, setTherapistName] = useState(() => storage.getSettings().therapistName);
@@ -24,6 +27,7 @@ export function SettingsPage() {
   const [defaultRepetitions, setDefaultRepetitions] = useState(() => storage.getSettings().defaultRepetitions);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState('');
+<<<<<<< HEAD
   const [authEmail, setAuthEmail] = useState('');
   const [authPassword, setAuthPassword] = useState('');
   const [authUser, setAuthUser] = useState(() => apiClient.getStoredUser());
@@ -40,10 +44,19 @@ export function SettingsPage() {
         preferences: { clinicName: clinicName.trim(), defaultRepetitions: Number(defaultRepetitions) },
       });
     } catch (e) { setError(e.message); return; }
+=======
+
+  const handleSave = (e) => {
+    e.preventDefault();
+    setError('');
+    if (!therapistName.trim() || !clinicName.trim() || !Number.isInteger(Number(defaultRepetitions)) || Number(defaultRepetitions) < 1 || Number(defaultRepetitions) > 50) { setError('Enter therapist/clinic names and 1-50 repetitions.'); return; }
+    try { storage.setSettings({ therapistName: therapistName.trim(), clinicName: clinicName.trim(), defaultRepetitions }); } catch (e) { setError(e.message); return; }
+>>>>>>> aa52cd6be43017eea85b92e3b033bc33873e5cc7
     setSaved(true);
     setTimeout(() => setSaved(false), 2500);
   };
 
+<<<<<<< HEAD
   const handleSignIn = async (e) => {
     e.preventDefault();
     setError('');
@@ -72,6 +85,8 @@ export function SettingsPage() {
     }
   };
 
+=======
+>>>>>>> aa52cd6be43017eea85b92e3b033bc33873e5cc7
   const handleResetData = async () => {
     if (window.confirm('Reset all mock patients, targets, exercises, and attempts to default demonstration data?')) {
       try { await recordingStore.clear(); storage.resetDefaults(); window.location.reload(); }
@@ -163,6 +178,7 @@ export function SettingsPage() {
             </Button>
           </div>
         </Card>
+<<<<<<< HEAD
       </form>
 
       <Card className="p-6 space-y-4">
@@ -180,6 +196,24 @@ export function SettingsPage() {
           </div>
         </form>
       </Card>
+=======
+
+        {/* Mock Data Management */}
+        <Card className="p-6 space-y-4 border-red-100 bg-red-50/20">
+          <div className="flex items-center gap-2 text-red-900 font-semibold text-sm">
+            <Database className="w-4 h-4 text-red-600" />
+            <span>Prototype Demonstration Storage</span>
+          </div>
+          <p className="text-xs text-slate-600">
+            During Phase 1, Adapt Synthetix persists all additions (new patients, targets, exercises, and recorded audio attempts) in browser local storage. You can restore the initial demo dataset at any time.
+          </p>
+
+          <Button variant="outline" onClick={handleResetData} leftIcon={RotateCcw}>
+            Restore Demo Dataset
+          </Button>
+        </Card>
+      </form>
+>>>>>>> aa52cd6be43017eea85b92e3b033bc33873e5cc7
     </div>
   );
 }

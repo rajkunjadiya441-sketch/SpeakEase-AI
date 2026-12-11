@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 fastapi==0.119.1
 uvicorn==0.38.0
 pydantic==2.12.3
@@ -13,3 +14,12 @@ bcrypt==4.3.0
 httpx==0.29.0
 python-dotenv==1.2.4
 email-validator==2.4.0
+=======
+fastapi==0.119.1
+uvicorn==0.38.0
+pydantic==2.12.3
+av==18.1.0
+python-multipart==0.0.32
+faster-whisper==1.2.1
+numpy==2.4.6
+>>>>>>> aa52cd6be43017eea85b92e3b033bc33873e5cc7

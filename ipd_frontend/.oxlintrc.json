@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["react", "oxc"],
@@ -6,3 +7,13 @@
     "react/only-export-components": ["warn", { "allowConstantExport": true }]
   }
 }
+=======
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "oxc"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
+>>>>>>> aa52cd6be43017eea85b92e3b033bc33873e5cc7

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 whisperx==3.8.6
 torch==2.8.0+cpu
 torchaudio==2.8.0+cpu
@@ -5,3 +6,12 @@ torchvision==0.23.0+cpu
 transformers==4.57.6
 huggingface-hub==0.36.2
 tokenizers==0.22.2
+=======
+whisperx==3.8.6
+torch==2.8.0+cpu
+torchaudio==2.8.0+cpu
+torchvision==0.23.0+cpu
+transformers==4.57.6
+huggingface-hub==0.36.2
+tokenizers==0.22.2
+>>>>>>> aa52cd6be43017eea85b92e3b033bc33873e5cc7

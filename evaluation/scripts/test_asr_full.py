@@ -59,4 +59,8 @@ class FullTests(unittest.TestCase):
             self.assertGreaterEqual(summary['peak_worker_resident_bytes'],1234)
             self.assertAlmostEqual(summary['aggregate_real_time_factor'],sum(r['inference_seconds'] for r in state['completed'])/sum(r['duration_seconds'] for r in state['completed']))
 
+<<<<<<< HEAD
 if __name__=='__main__':unittest.main()
+=======
+if __name__=='__main__':unittest.main()
+>>>>>>> aa52cd6be43017eea85b92e3b033bc33873e5cc7

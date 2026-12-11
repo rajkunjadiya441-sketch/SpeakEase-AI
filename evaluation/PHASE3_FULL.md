@@ -22,4 +22,8 @@ Scoring implementation deviation from the initial plan: JiWER is absent and was 
 
 Validation: 28 unit/mock/native tests passed; no real speech inference was used. Includes fixed-set/scope rejection, known scoring fixtures and weighted rates, interrupted atomic writes, fake worker interruption/resume through all 100 records, warmup exclusion, native RAM/paging checks and owned-child termination. Protected application hashes validated unchanged. No dependency installation or environment repair occurred.
 
+<<<<<<< HEAD
 After manual execution, review numerical results before any base.en approval.
+=======
+After manual execution, review numerical results before any base.en approval.
+>>>>>>> aa52cd6be43017eea85b92e3b033bc33873e5cc7
