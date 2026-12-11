@@ -1,0 +1,370 @@
+export const INITIAL_PATIENTS = [
+	{
+		id: "p-1",
+		name: "Emma Watson",
+		email: "emma.w@example.com",
+		phone: "(555) 234-5678",
+		status: "Active",
+		notes: "Focusing on voiceless sibilants /ʃ/ and /s/, particularly in initial and medial positions.",
+		createdAt: "2026-09-10T10:00:00.000Z",
+		lastPracticeDate: "2026-10-29T14:30:00.000Z"
+	},
+	{
+		id: "p-2",
+		name: "Liam Carter",
+		email: "liam.c@example.com",
+		phone: "(555) 345-6789",
+		status: "Needs Attention",
+		notes: "Working on /r/ blends and multisyllabic sentence rhythm. Missed practice 2 days in a row.",
+		createdAt: "2026-09-15T09:30:00.000Z",
+		lastPracticeDate: "2026-10-25T11:15:00.000Z"
+	},
+	{
+		id: "p-3",
+		name: "Sophia Martinez",
+		email: "sophia.m@example.com",
+		phone: "(555) 456-7890",
+		status: "Active",
+		notes: "Practicing conversational everyday phrases and dental fricative /θ/ (three, thank you).",
+		createdAt: "2026-09-22T14:00:00.000Z",
+		lastPracticeDate: "2026-10-29T18:00:00.000Z"
+	},
+	{
+		id: "p-4",
+		name: "Noah Brooks",
+		email: "noah.b@example.com",
+		phone: "(555) 567-8901",
+		status: "New",
+		notes: "Initial evaluation completed. Primary focus on syllable pacing and phrase transitions.",
+		createdAt: "2026-10-26T16:00:00.000Z",
+		lastPracticeDate: null
+	}
+];
+export const INITIAL_TARGETS = [
+	{
+		id: "t-1",
+		patientId: "p-1",
+		type: "SOUND",
+		value: "/ʃ/",
+		language: "English (US)",
+		difficulty: "Beginner",
+		examples: [
+			"ship",
+			"shoe",
+			"ocean",
+			"wash"
+		],
+		soundDescription: "Voiceless palato-alveolar fricative. Round lips slightly, teeth close together, air pushed smoothly.",
+		notes: "Check for lateral air emission.",
+		createdAt: "2026-09-12T11:00:00.000Z"
+	},
+	{
+		id: "t-2",
+		patientId: "p-1",
+		type: "WORD",
+		value: "ship",
+		language: "English (US)",
+		difficulty: "Beginner",
+		examples: [
+			"shine",
+			"shore",
+			"shape"
+		],
+		soundDescription: "Target word featuring initial /ʃ/ followed by short /ɪ/.",
+		relatedPhrases: "the blue ship, watch the ship",
+		notes: "Encourage patient to hold the initial sound for 1 second before releasing.",
+		createdAt: "2026-09-14T10:30:00.000Z"
+	},
+	{
+		id: "t-3",
+		patientId: "p-1",
+		type: "PHRASE",
+		value: "shiny blue ship",
+		language: "English (US)",
+		difficulty: "Intermediate",
+		examples: ["shiny shoes", "fresh ocean breeze"],
+		relatedPhrases: "sail the shiny blue ship",
+		notes: "Focus on smooth transition between words without stopping between \"blue\" and \"ship\".",
+		createdAt: "2026-09-20T15:00:00.000Z"
+	},
+	{
+		id: "t-4",
+		patientId: "p-2",
+		type: "SOUND",
+		value: "/r/",
+		language: "English (US)",
+		difficulty: "Intermediate",
+		examples: [
+			"red",
+			"rabbit",
+			"car",
+			"mirror"
+		],
+		soundDescription: "Voiced alveolar approximant. Tongue tip curled back or bunched, sides touching upper molars.",
+		notes: "Patient tends to substitute /w/. Remind about tense tongue sides.",
+		createdAt: "2026-09-16T11:00:00.000Z"
+	},
+	{
+		id: "t-5",
+		patientId: "p-3",
+		type: "SOUND",
+		value: "/θ/",
+		language: "English (US)",
+		difficulty: "Beginner",
+		examples: [
+			"three",
+			"think",
+			"bath",
+			"author"
+		],
+		soundDescription: "Voiceless dental fricative. Tongue tip gently placed between upper and lower front teeth.",
+		notes: "Visual placement in mirror recommended.",
+		createdAt: "2026-09-23T14:30:00.000Z"
+	},
+	{
+		id: "t-6",
+		patientId: "p-3",
+		type: "EVERYDAY USE",
+		value: "Ordering a drink at a café",
+		language: "English (US)",
+		difficulty: "Intermediate",
+		examples: ["\"May I have three cups of tea, please?\"", "\"Thank you very much.\""],
+		context: "Coffee shop counter interaction with greeting, request, and polite closing.",
+		notes: "Encourage natural conversational volume and natural cadence.",
+		createdAt: "2026-09-25T16:00:00.000Z"
+	}
+];
+export const INITIAL_EXERCISES = [
+	{
+		id: "ex-1",
+		patientId: "p-1",
+		targetId: "t-1",
+		title: "Focus Articulation: /ʃ/ Isolation & Syllables",
+		instructions: "Round your lips softly as if making a \"shh\" sound. Exhale smoothly without using vocal cords.",
+		type: "REPETITION",
+		difficulty: "Beginner",
+		level: "Sound Isolation",
+		content: {
+			prompt: "/ʃ/ ... /ʃ/ ... /ʃ/",
+			phonetic: "/ʃ/",
+			exampleWords: [
+				"sha",
+				"she",
+				"sho"
+			],
+			referenceSentence: "Gently hold the sound: shhhhh."
+		},
+		status: "ASSIGNED",
+		createdAt: "2026-09-12T12:00:00.000Z"
+	},
+	{
+		id: "ex-2",
+		patientId: "p-1",
+		targetId: "t-2",
+		title: "Word Mastery: \"Ship\"",
+		instructions: "Listen to the prompt audio, then pronounce the word clearly. Pay attention to the starting \"sh\" sound.",
+		type: "REPETITION",
+		difficulty: "Beginner",
+		level: "Single Word Practice",
+		content: {
+			prompt: "Ship",
+			phonetic: "/ʃɪp/",
+			exampleWords: [
+				"ship",
+				"shin",
+				"shop"
+			],
+			referenceSentence: "The large ship entered the harbor."
+		},
+		status: "ASSIGNED",
+		createdAt: "2026-09-14T11:00:00.000Z"
+	},
+	{
+		id: "ex-3",
+		patientId: "p-1",
+		targetId: "t-3",
+		title: "Phrase Fluency: \"Shiny blue ship\"",
+		instructions: "Say the complete phrase with smooth breath support. Avoid stopping between words.",
+		type: "REPETITION",
+		difficulty: "Intermediate",
+		level: "Short Phrase Context",
+		content: {
+			prompt: "Shiny blue ship",
+			phonetic: "/ˈʃaɪni bluː ʃɪp/",
+			exampleWords: [
+				"shiny",
+				"blue",
+				"ship"
+			],
+			referenceSentence: "We sailed the shiny blue ship across the bay."
+		},
+		status: "APPROVED",
+		createdAt: "2026-09-20T16:00:00.000Z"
+	},
+	{
+		id: "ex-4",
+		patientId: "p-1",
+		targetId: "t-1",
+		title: "Minimal Contrast: Sip vs. Ship",
+		instructions: "Listen to the difference between /s/ and /ʃ/. Focus on moving tongue back for the second word.",
+		type: "MINIMAL_PAIRS",
+		difficulty: "Intermediate",
+		level: "Single Word Practice",
+		content: {
+			prompt: "Sip — Ship",
+			phonetic: "/sɪp/ vs /ʃɪp/",
+			exampleWords: [
+				"sip",
+				"ship",
+				"seat",
+				"sheet"
+			],
+			referenceSentence: "Take a sip, then watch the ship."
+		},
+		status: "DRAFT",
+		createdAt: "2026-10-27T09:00:00.000Z"
+	},
+	{
+		id: "ex-5",
+		patientId: "p-3",
+		targetId: "t-5",
+		title: "Dental Articulation: \"Three\"",
+		instructions: "Place tongue tip gently between your teeth and whisper /θ/, then transition to \"ree\".",
+		type: "REPETITION",
+		difficulty: "Beginner",
+		level: "Single Word Practice",
+		content: {
+			prompt: "Three",
+			phonetic: "/θriː/",
+			exampleWords: [
+				"three",
+				"thirty",
+				"thank"
+			],
+			referenceSentence: "There are three cups on the table."
+		},
+		status: "ASSIGNED",
+		createdAt: "2026-09-24T10:00:00.000Z"
+	},
+	{
+		id: "ex-6",
+		patientId: "p-3",
+		targetId: "t-6",
+		title: "Everyday Dialogue: Ordering at Café",
+		instructions: "Practise speaking as if ordering from the barista. Use clear articulation on numbers and greetings.",
+		type: "ROLE_PLAY",
+		difficulty: "Intermediate",
+		level: "Everyday Conversation",
+		content: {
+			prompt: "Hello, may I please have three cups of herbal tea? Thank you!",
+			phonetic: "Natural conversational pace",
+			exampleWords: [
+				"three",
+				"thank you",
+				"please",
+				"tea"
+			],
+			referenceSentence: "Speak naturally with polite and clear expression."
+		},
+		status: "ASSIGNED",
+		createdAt: "2026-09-25T17:00:00.000Z"
+	}
+];
+export const INITIAL_ASSIGNMENTS = [
+	{
+		id: "as-1",
+		patientId: "p-1",
+		exerciseId: "ex-1",
+		assignedAt: "2026-10-24T09:00:00.000Z",
+		dueDate: "2026-11-05T23:59:59.000Z",
+		repetitions: 5,
+		completedRepetitions: 5,
+		status: "COMPLETED"
+	},
+	{
+		id: "as-2",
+		patientId: "p-1",
+		exerciseId: "ex-2",
+		assignedAt: "2026-10-25T09:00:00.000Z",
+		dueDate: "2026-11-06T23:59:59.000Z",
+		repetitions: 5,
+		completedRepetitions: 3,
+		status: "IN_PROGRESS"
+	},
+	{
+		id: "as-3",
+		patientId: "p-3",
+		exerciseId: "ex-5",
+		assignedAt: "2026-10-26T10:00:00.000Z",
+		dueDate: "2026-11-07T23:59:59.000Z",
+		repetitions: 4,
+		completedRepetitions: 4,
+		status: "COMPLETED"
+	},
+	{
+		id: "as-4",
+		patientId: "p-3",
+		exerciseId: "ex-6",
+		assignedAt: "2026-10-27T11:00:00.000Z",
+		dueDate: "2026-11-08T23:59:59.000Z",
+		repetitions: 3,
+		completedRepetitions: 1,
+		status: "IN_PROGRESS"
+	}
+];
+export const INITIAL_ATTEMPTS = [
+	{
+		id: "att-1",
+		patientId: "p-1",
+		exerciseId: "ex-1",
+		targetId: "t-1",
+		audioBlobUrl: null,
+		recordingDuration: 2.8,
+		targetText: "/ʃ/",
+		transcript: "shhhh",
+		recognitionEvidence: "Voiceless sibilant detected with adequate fricative duration (approx. 1.2s). Clean onset.",
+		notes: "Therapist note: Steady airflow maintained throughout.",
+		createdAt: "2026-10-26T15:20:00.000Z"
+	},
+	{
+		id: "att-2",
+		patientId: "p-1",
+		exerciseId: "ex-2",
+		targetId: "t-2",
+		audioBlobUrl: null,
+		recordingDuration: 2.1,
+		targetText: "Ship",
+		transcript: "Ship",
+		recognitionEvidence: "Initial /ʃ/ detected with clear transition to short vowel /ɪ/ and stop release /p/.",
+		notes: "First attempt was slightly rushed; second attempt had clearer lip rounding.",
+		createdAt: "2026-10-28T14:10:00.000Z"
+	},
+	{
+		id: "att-3",
+		patientId: "p-1",
+		exerciseId: "ex-2",
+		targetId: "t-2",
+		audioBlobUrl: null,
+		recordingDuration: 2.4,
+		targetText: "Ship",
+		transcript: "Ship",
+		recognitionEvidence: "High acoustic contrast between initial fricative and vowel formant pattern.",
+		notes: "Patient noted feeling more confident with lip positioning.",
+		createdAt: "2026-10-29T14:32:00.000Z"
+	},
+	{
+		id: "att-4",
+		patientId: "p-3",
+		exerciseId: "ex-5",
+		targetId: "t-5",
+		audioBlobUrl: null,
+		recordingDuration: 3.1,
+		targetText: "Three",
+		transcript: "Three",
+		recognitionEvidence: "Dental fricative /θ/ detected without substitution of /f/ or /s/.",
+		notes: "Good tongue placement observed on video check.",
+		createdAt: "2026-10-29T18:05:00.000Z"
+	}
+];
+
+//# sourceMappingURL=data:application/json;base64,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UztFQUNULGFBQWE7RUFDYixzQkFBc0I7RUFDdEIsUUFBUTtDQUNWO0NBQ0E7RUFDRSxJQUFJO0VBQ0osV0FBVztFQUNYLFlBQVk7RUFDWixZQUFZO0VBQ1osU0FBUztFQUNULGFBQWE7RUFDYixzQkFBc0I7RUFDdEIsUUFBUTtDQUNWO0FBQ0Y7QUFFQSxPQUFPLE1BQU0sbUJBQW1CO0NBQzlCO0VBQ0UsSUFBSTtFQUNKLFdBQVc7RUFDWCxZQUFZO0VBQ1osVUFBVTtFQUNWLGNBQWM7RUFDZCxtQkFBbUI7RUFDbkIsWUFBWTtFQUNaLFlBQVk7RUFDWixxQkFBcUI7RUFDckIsT0FBTztFQUNQLFdBQVc7Q0FDYjtDQUNBO0VBQ0UsSUFBSTtFQUNKLFdBQVc7RUFDWCxZQUFZO0VBQ1osVUFBVTtFQUNWLGNBQWM7RUFDZCxtQkFBbUI7RUFDbkIsWUFBWTtFQUNaLFlBQVk7RUFDWixxQkFBcUI7RUFDckIsT0FBTztFQUNQLFdBQVc7Q0FDYjtDQUNBO0VBQ0UsSUFBSTtFQUNKLFdBQVc7RUFDWCxZQUFZO0VBQ1osVUFBVTtFQUNWLGNBQWM7RUFDZCxtQkFBbUI7RUFDbkIsWUFBWTtFQUNaLFlBQVk7RUFDWixxQkFBcUI7RUFDckIsT0FBTztFQUNQLFdBQVc7Q0FDYjtDQUNBO0VBQ0UsSUFBSTtFQUNKLFdBQVc7RUFDWCxZQUFZO0VBQ1osVUFBVTtFQUNWLGNBQWM7RUFDZCxtQkFBbUI7RUFDbkIsWUFBWTtFQUNaLFlBQVk7RUFDWixxQkFBcUI7RUFDckIsT0FBTztFQUNQLFdBQVc7Q0FDYjtBQUNGIiwibmFtZXMiOltdLCJzb3VyY2VzIjpbIm1vY2tEYXRhLmpzIl0sInZlcnNpb24iOjMsInNvdXJjZXNDb250ZW50IjpbImV4cG9ydCBjb25zdCBJTklUSUFMX1BBVElFTlRTID0gW1xyXG4gIHtcclxuICAgIGlkOiAncC0xJyxcclxuICAgIG5hbWU6ICdFbW1hIFdhdHNvbicsXHJcbiAgICBlbWFpbDogJ2VtbWEud0BleGFtcGxlLmNvbScsXHJcbiAgICBwaG9uZTogJyg1NTUpIDIzNC01Njc4JyxcclxuICAgIHN0YXR1czogJ0FjdGl2ZScsXHJcbiAgICBub3RlczogJ0ZvY3VzaW5nIG9uIHZvaWNlbGVzcyBzaWJpbGFudHMgL8qDLyBhbmQgL3MvLCBwYXJ0aWN1bGFybHkgaW4gaW5pdGlhbCBhbmQgbWVkaWFsIHBvc2l0aW9ucy4nLFxyXG4gICAgY3JlYXRlZEF0OiAnMjAyNi0wOS0xMFQxMDowMDowMC4wMDBaJyxcclxuICAgIGxhc3RQcmFjdGljZURhdGU6ICcyMDI2LTEwLTI5VDE0OjMwOjAwLjAwMFonLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgaWQ6ICdwLTInLFxyXG4gICAgbmFtZTogJ0xpYW0gQ2FydGVyJyxcclxuICAgIGVtYWlsOiAnbGlhbS5jQGV4YW1wbGUuY29tJyxcclxuICAgIHBob25lOiAnKDU1NSkgMzQ1LTY3ODknLFxyXG4gICAgc3RhdHVzOiAnTmVlZHMgQXR0ZW50aW9uJyxcclxuICAgIG5vdGVzOiAnV29ya2luZyBvbiAvci8gYmxlbmRzIGFuZCBtdWx0aXN5bGxhYmljIHNlbnRlbmNlIHJoeXRobS4gTWlzc2VkIHByYWN0aWNlIDIgZGF5cyBpbiBhIHJvdy4nLFxyXG4gICAgY3JlYXRlZEF0OiAnMjAyNi0wOS0xNVQwOTozMDowMC4wMDBaJyxcclxuICAgIGxhc3RQcmFjdGljZURhdGU6ICcyMDI2LTEwLTI1VDExOjE1OjAwLjAwMFonLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgaWQ6ICdwLTMnLFxyXG4gICAgbmFtZTogJ1NvcGhpYSBNYXJ0aW5leicsXHJcbiAgICBlbWFpbDogJ3NvcGhpYS5tQGV4YW1wbGUuY29tJyxcclxuICAgIHBob25lOiAnKDU1NSkgNDU2LTc4OTAnLFxyXG4gICAgc3RhdHVzOiAnQWN0aXZlJyxcclxuICAgIG5vdGVzOiAnUHJhY3RpY2luZyBjb252ZXJzYXRpb25hbCBldmVyeWRheSBwaHJhc2VzIGFuZCBkZW50YWwgZnJpY2F0aXZlIC/OuC8gKHRocmVlLCB0aGFuayB5b3UpLicsXHJcbiAgICBjcmVhdGVkQXQ6ICcyMDI2LTA5LTIyVDE0OjAwOjAwLjAwMFonLFxyXG4gICAgbGFzdFByYWN0aWNlRGF0ZTogJzIwMjYtMTAtMjlUMTg6MDA6MDAuMDAwWicsXHJcbiAgfSxcclxuICB7XHJcbiAgICBpZDogJ3AtNCcsXHJcbiAgICBuYW1lOiAnTm9haCBCcm9va3MnLFxyXG4gICAgZW1haWw6ICdub2FoLmJAZXhhbXBsZS5jb20nLFxyXG4gICAgcGhvbmU6ICcoNTU1KSA1NjctODkwMScsXHJcbiAgICBzdGF0dXM6ICdOZXcnLFxyXG4gICAgbm90ZXM6ICdJbml0aWFsIGV2YWx1YXRpb24gY29tcGxldGVkLiBQcmltYXJ5IGZvY3VzIG9uIHN5bGxhYmxlIHBhY2luZyBhbmQgcGhyYXNlIHRyYW5zaXRpb25zLicsXHJcbiAgICBjcmVhdGVkQXQ6ICcyMDI2LTEwLTI2VDE2OjAwOjAwLjAwMFonLFxyXG4gICAgbGFzdFByYWN0aWNlRGF0ZTogbnVsbCxcclxuICB9LFxyXG5dO1xyXG5cclxuZXhwb3J0IGNvbnN0IElOSVRJQUxfVEFSR0VUUyA9IFtcclxuICB7XHJcbiAgICBpZDogJ3QtMScsXHJcbiAgICBwYXRpZW50SWQ6ICdwLTEnLFxyXG4gICAgdHlwZTogJ1NPVU5EJyxcclxuICAgIHZhbHVlOiAnL8qDLycsXHJcbiAgICBsYW5ndWFnZTogJ0VuZ2xpc2ggKFVTKScsXHJcbiAgICBkaWZmaWN1bHR5OiAnQmVnaW5uZXInLFxyXG4gICAgZXhhbXBsZXM6IFsnc2hpcCcsICdzaG9lJywgJ29jZWFuJywgJ3dhc2gnXSxcclxuICAgIHNvdW5kRGVzY3JpcHRpb246ICdWb2ljZWxlc3MgcGFsYXRvLWFsdmVvbGFyIGZyaWNhdGl2ZS4gUm91bmQgbGlwcyBzbGlnaHRseSwgdGVldGggY2xvc2UgdG9nZXRoZXIsIGFpciBwdXNoZWQgc21vb3RobHkuJyxcclxuICAgIG5vdGVzOiAnQ2hlY2sgZm9yIGxhdGVyYWwgYWlyIGVtaXNzaW9uLicsXHJcbiAgICBjcmVhdGVkQXQ6ICcyMDI2LTA5LTEyVDExOjAwOjAwLjAwMFonLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgaWQ6ICd0LTInLFxyXG4gICAgcGF0aWVudElkOiAncC0xJyxcclxuICAgIHR5cGU6ICdXT1JEJyxcclxuICAgIHZhbHVlOiAnc2hpcCcsXHJcbiAgICBsYW5ndWFnZTogJ0VuZ2xpc2ggKFVTKScsXHJcbiAgICBkaWZmaWN1bHR5OiAnQmVnaW5uZXInLFxyXG4gICAgZXhhbXBsZXM6IFsnc2hpbmUnLCAnc2hvcmUnLCAnc2hhcGUnXSxcclxuICAgIHNvdW5kRGVzY3JpcHRpb246ICdUYXJnZXQgd29yZCBmZWF0dXJpbmcgaW5pdGlhbCAvyoMvIGZvbGxvd2VkIGJ5IHNob3J0IC/Jqi8uJyxcclxuICAgIHJlbGF0ZWRQaHJhc2VzOiAndGhlIGJsdWUgc2hpcCwgd2F0Y2ggdGhlIHNoaXAnLFxyXG4gICAgbm90ZXM6ICdFbmNvdXJhZ2UgcGF0aWVudCB0byBob2xkIHRoZSBpbml0aWFsIHNvdW5kIGZvciAxIHNlY29uZCBiZWZvcmUgcmVsZWFzaW5nLicsXHJcbiAgICBjcmVhdGVkQXQ6ICcyMDI2LTA5LTE0VDEwOjMwOjAwLjAwMFonLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgaWQ6ICd0LTMnLFxyXG4gICAgcGF0aWVudElkOiAncC0xJyxcclxuICAgIHR5cGU6ICdQSFJBU0UnLFxyXG4gICAgdmFsdWU6ICdzaGlueSBibHVlIHNoaXAnLFxyXG4gICAgbGFuZ3VhZ2U6ICdFbmdsaXNoIChVUyknLFxyXG4gICAgZGlmZmljdWx0eTogJ0ludGVybWVkaWF0ZScsXHJcbiAgICBleGFtcGxlczogWydzaGlueSBzaG9lcycsICdmcmVzaCBvY2VhbiBicmVlemUnXSxcclxuICAgIHJlbGF0ZWRQaHJhc2VzOiAnc2FpbCB0aGUgc2hpbnkgYmx1ZSBzaGlwJyxcclxuICAgIG5vdGVzOiAnRm9jdXMgb24gc21vb3RoIHRyYW5zaXRpb24gYmV0d2VlbiB3b3JkcyB3aXRob3V0IHN0b3BwaW5nIGJldHdlZW4gXCJibHVlXCIgYW5kIFwic2hpcFwiLicsXHJcbiAgICBjcmVhdGVkQXQ6ICcyMDI2LTA5LTIwVDE1OjAwOjAwLjAwMFonLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgaWQ6ICd0LTQnLFxyXG4gICAgcGF0aWVudElkOiAncC0yJyxcclxuICAgIHR5cGU6ICdTT1VORCcsXHJcbiAgICB2YWx1ZTogJy9yLycsXHJcbiAgICBsYW5ndWFnZTogJ0VuZ2xpc2ggKFVTKScsXHJcbiAgICBkaWZmaWN1bHR5OiAnSW50ZXJtZWRpYXRlJyxcclxuICAgIGV4YW1wbGVzOiBbJ3JlZCcsICdyYWJiaXQnLCAnY2FyJywgJ21pcnJvciddLFxyXG4gICAgc291bmREZXNjcmlwdGlvbjogJ1ZvaWNlZCBhbHZlb2xhciBhcHByb3hpbWFudC4gVG9uZ3VlIHRpcCBjdXJsZWQgYmFjayBvciBidW5jaGVkLCBzaWRlcyB0b3VjaGluZyB1cHBlciBtb2xhcnMuJyxcclxuICAgIG5vdGVzOiAnUGF0aWVudCB0ZW5kcyB0byBzdWJzdGl0dXRlIC93Ly4gUmVtaW5kIGFib3V0IHRlbnNlIHRvbmd1ZSBzaWRlcy4nLFxyXG4gICAgY3JlYXRlZEF0OiAnMjAyNi0wOS0xNlQxMTowMDowMC4wMDBaJyxcclxuICB9LFxyXG4gIHtcclxuICAgIGlkOiAndC01JyxcclxuICAgIHBhdGllbnRJZDogJ3AtMycsXHJcbiAgICB0eXBlOiAnU09VTkQnLFxyXG4gICAgdmFsdWU6ICcvzrgvJyxcclxuICAgIGxhbmd1YWdlOiAnRW5nbGlzaCAoVVMpJyxcclxuICAgIGRpZmZpY3VsdHk6ICdCZWdpbm5lcicsXHJcbiAgICBleGFtcGxlczogWyd0aHJlZScsICd0aGluaycsICdiYXRoJywgJ2F1dGhvciddLFxyXG4gICAgc291bmREZXNjcmlwdGlvbjogJ1ZvaWNlbGVzcyBkZW50YWwgZnJpY2F0aXZlLiBUb25ndWUgdGlwIGdlbnRseSBwbGFjZWQgYmV0d2VlbiB1cHBlciBhbmQgbG93ZXIgZnJvbnQgdGVldGguJyxcclxuICAgIG5vdGVzOiAnVmlzdWFsIHBsYWNlbWVudCBpbiBtaXJyb3IgcmVjb21tZW5kZWQuJyxcclxuICAgIGNyZWF0ZWRBdDogJzIwMjYtMDktMjNUMTQ6MzA6MDAuMDAwWicsXHJcbiAgfSxcclxuICB7XHJcbiAgICBpZDogJ3QtNicsXHJcbiAgICBwYXRpZW50SWQ6ICdwLTMnLFxyXG4gICAgdHlwZTogJ0VWRVJZREFZIFVTRScsXHJcbiAgICB2YWx1ZTogJ09yZGVyaW5nIGEgZHJpbmsgYXQgYSBjYWbDqScsXHJcbiAgICBsYW5ndWFnZTogJ0VuZ2xpc2ggKFVTKScsXHJcbiAgICBkaWZmaWN1bHR5OiAnSW50ZXJtZWRpYXRlJyxcclxuICAgIGV4YW1wbGVzOiBbJ1wiTWF5IEkgaGF2ZSB0aHJlZSBjdXBzIG9mIHRlYSwgcGxlYXNlP1wiJywgJ1wiVGhhbmsgeW91IHZlcnkgbXVjaC5cIiddLFxyXG4gICAgY29udGV4dDogJ0NvZmZlZSBzaG9wIGNvdW50ZXIgaW50ZXJhY3Rpb24gd2l0aCBncmVldGluZywgcmVxdWVzdCwgYW5kIHBvbGl0ZSBjbG9zaW5nLicsXHJcbiAgICBub3RlczogJ0VuY291cmFnZSBuYXR1cmFsIGNvbnZlcnNhdGlvbmFsIHZvbHVtZSBhbmQgbmF0dXJhbCBjYWRlbmNlLicsXHJcbiAgICBjcmVhdGVkQXQ6ICcyMDI2LTA5LTI1VDE2OjAwOjAwLjAwMFonLFxyXG4gIH0sXHJcbl07XHJcblxyXG5leHBvcnQgY29uc3QgSU5JVElBTF9FWEVSQ0lTRVMgPSBbXHJcbiAge1xyXG4gICAgaWQ6ICdleC0xJyxcclxuICAgIHBhdGllbnRJZDogJ3AtMScsXHJcbiAgICB0YXJnZXRJZDogJ3QtMScsXHJcbiAgICB0aXRsZTogJ0ZvY3VzIEFydGljdWxhdGlvbjogL8qDLyBJc29sYXRpb24gJiBTeWxsYWJsZXMnLFxyXG4gICAgaW5zdHJ1Y3Rpb25zOiAnUm91bmQgeW91ciBsaXBzIHNvZnRseSBhcyBpZiBtYWtpbmcgYSBcInNoaFwiIHNvdW5kLiBFeGhhbGUgc21vb3RobHkgd2l0aG91dCB1c2luZyB2b2NhbCBjb3Jkcy4nLFxyXG4gICAgdHlwZTogJ1JFUEVUSVRJT04nLFxyXG4gICAgZGlmZmljdWx0eTogJ0JlZ2lubmVyJyxcclxuICAgIGxldmVsOiAnU291bmQgSXNvbGF0aW9uJyxcclxuICAgIGNvbnRlbnQ6IHtcclxuICAgICAgcHJvbXB0OiAnL8qDLyAuLi4gL8qDLyAuLi4gL8qDLycsXHJcbiAgICAgIHBob25ldGljOiAnL8qDLycsXHJcbiAgICAgIGV4YW1wbGVXb3JkczogWydzaGEnLCAnc2hlJywgJ3NobyddLFxyXG4gICAgICByZWZlcmVuY2VTZW50ZW5jZTogJ0dlbnRseSBob2xkIHRoZSBzb3VuZDogc2hoaGhoLicsXHJcbiAgICB9LFxyXG4gICAgc3RhdHVzOiAnQVNTSUdORUQnLFxyXG4gICAgY3JlYXRlZEF0OiAnMjAyNi0wOS0xMlQxMjowMDowMC4wMDBaJyxcclxuICB9LFxyXG4gIHtcclxuICAgIGlkOiAnZXgtMicsXHJcbiAgICBwYXRpZW50SWQ6ICdwLTEnLFxyXG4gICAgdGFyZ2V0SWQ6ICd0LTInLFxyXG4gICAgdGl0bGU6ICdXb3JkIE1hc3Rlcnk6IFwiU2hpcFwiJyxcclxuICAgIGluc3RydWN0aW9uczogJ0xpc3RlbiB0byB0aGUgcHJvbXB0IGF1ZGlvLCB0aGVuIHByb25vdW5jZSB0aGUgd29yZCBjbGVhcmx5LiBQYXkgYXR0ZW50aW9uIHRvIHRoZSBzdGFydGluZyBcInNoXCIgc291bmQuJyxcclxuICAgIHR5cGU6ICdSRVBFVElUSU9OJyxcclxuICAgIGRpZmZpY3VsdHk6ICdCZWdpbm5lcicsXHJcbiAgICBsZXZlbDogJ1NpbmdsZSBXb3JkIFByYWN0aWNlJyxcclxuICAgIGNvbnRlbnQ6IHtcclxuICAgICAgcHJvbXB0OiAnU2hpcCcsXHJcbiAgICAgIHBob25ldGljOiAnL8qDyapwLycsXHJcbiAgICAgIGV4YW1wbGVXb3JkczogWydzaGlwJywgJ3NoaW4nLCAnc2hvcCddLFxyXG4gICAgICByZWZlcmVuY2VTZW50ZW5jZTogJ1RoZSBsYXJnZSBzaGlwIGVudGVyZWQgdGhlIGhhcmJvci4nLFxyXG4gICAgfSxcclxuICAgIHN0YXR1czogJ0FTU0lHTkVEJyxcclxuICAgIGNyZWF0ZWRBdDogJzIwMjYtMDktMTRUMTE6MDA6MDAuMDAwWicsXHJcbiAgfSxcclxuICB7XHJcbiAgICBpZDogJ2V4LTMnLFxyXG4gICAgcGF0aWVudElkOiAncC0xJyxcclxuICAgIHRhcmdldElkOiAndC0zJyxcclxuICAgIHRpdGxlOiAnUGhyYXNlIEZsdWVuY3k6IFwiU2hpbnkgYmx1ZSBzaGlwXCInLFxyXG4gICAgaW5zdHJ1Y3Rpb25zOiAnU2F5IHRoZSBjb21wbGV0ZSBwaHJhc2Ugd2l0aCBzbW9vdGggYnJlYXRoIHN1cHBvcnQuIEF2b2lkIHN0b3BwaW5nIGJldHdlZW4gd29yZHMuJyxcclxuICAgIHR5cGU6ICdSRVBFVElUSU9OJyxcclxuICAgIGRpZmZpY3VsdHk6ICdJbnRlcm1lZGlhdGUnLFxyXG4gICAgbGV2ZWw6ICdTaG9ydCBQaHJhc2UgQ29udGV4dCcsXHJcbiAgICBjb250ZW50OiB7XHJcbiAgICAgIHByb21wdDogJ1NoaW55IGJsdWUgc2hpcCcsXHJcbiAgICAgIHBob25ldGljOiAnL8uIyoNhyapuaSBibHXLkCDKg8mqcC8nLFxyXG4gICAgICBleGFtcGxlV29yZHM6IFsnc2hpbnknLCAnYmx1ZScsICdzaGlwJ10sXHJcbiAgICAgIHJlZmVyZW5jZVNlbnRlbmNlOiAnV2Ugc2FpbGVkIHRoZSBzaGlueSBibHVlIHNoaXAgYWNyb3NzIHRoZSBiYXkuJyxcclxuICAgIH0sXHJcbiAgICBzdGF0dXM6ICdBUFBST1ZFRCcsXHJcbiAgICBjcmVhdGVkQXQ6ICcyMDI2LTA5LTIwVDE2OjAwOjAwLjAwMFonLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgaWQ6ICdleC00JyxcclxuICAgIHBhdGllbnRJZDogJ3AtMScsXHJcbiAgICB0YXJnZXRJZDogJ3QtMScsXHJcbiAgICB0aXRsZTogJ01pbmltYWwgQ29udHJhc3Q6IFNpcCB2cy4gU2hpcCcsXHJcbiAgICBpbnN0cnVjdGlvbnM6ICdMaXN0ZW4gdG8gdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiAvcy8gYW5kIC/Kgy8uIEZvY3VzIG9uIG1vdmluZyB0b25ndWUgYmFjayBmb3IgdGhlIHNlY29uZCB3b3JkLicsXHJcbiAgICB0eXBlOiAnTUlOSU1BTF9QQUlSUycsXHJcbiAgICBkaWZmaWN1bHR5OiAnSW50ZXJtZWRpYXRlJyxcclxuICAgIGxldmVsOiAnU2luZ2xlIFdvcmQgUHJhY3RpY2UnLFxyXG4gICAgY29udGVudDoge1xyXG4gICAgICBwcm9tcHQ6ICdTaXAg4oCUIFNoaXAnLFxyXG4gICAgICBwaG9uZXRpYzogJy9zyapwLyB2cyAvyoPJqnAvJyxcclxuICAgICAgZXhhbXBsZVdvcmRzOiBbJ3NpcCcsICdzaGlwJywgJ3NlYXQnLCAnc2hlZXQnXSxcclxuICAgICAgcmVmZXJlbmNlU2VudGVuY2U6ICdUYWtlIGEgc2lwLCB0aGVuIHdhdGNoIHRoZSBzaGlwLicsXHJcbiAgICB9LFxyXG4gICAgc3RhdHVzOiAnRFJBRlQnLFxyXG4gICAgY3JlYXRlZEF0OiAnMjAyNi0xMC0yN1QwOTowMDowMC4wMDBaJyxcclxuICB9LFxyXG4gIHtcclxuICAgIGlkOiAnZXgtNScsXHJcbiAgICBwYXRpZW50SWQ6ICdwLTMnLFxyXG4gICAgdGFyZ2V0SWQ6ICd0LTUnLFxyXG4gICAgdGl0bGU6ICdEZW50YWwgQXJ0aWN1bGF0aW9uOiBcIlRocmVlXCInLFxyXG4gICAgaW5zdHJ1Y3Rpb25zOiAnUGxhY2UgdG9uZ3VlIHRpcCBnZW50bHkgYmV0d2VlbiB5b3VyIHRlZXRoIGFuZCB3aGlzcGVyIC/OuC8sIHRoZW4gdHJhbnNpdGlvbiB0byBcInJlZVwiLicsXHJcbiAgICB0eXBlOiAnUkVQRVRJVElPTicsXHJcbiAgICBkaWZmaWN1bHR5OiAnQmVnaW5uZXInLFxyXG4gICAgbGV2ZWw6ICdTaW5nbGUgV29yZCBQcmFjdGljZScsXHJcbiAgICBjb250ZW50OiB7XHJcbiAgICAgIHByb21wdDogJ1RocmVlJyxcclxuICAgICAgcGhvbmV0aWM6ICcvzrhyacuQLycsXHJcbiAgICAgIGV4YW1wbGVXb3JkczogWyd0aHJlZScsICd0aGlydHknLCAndGhhbmsnXSxcclxuICAgICAgcmVmZXJlbmNlU2VudGVuY2U6ICdUaGVyZSBhcmUgdGhyZWUgY3VwcyBvbiB0aGUgdGFibGUuJyxcclxuICAgIH0sXHJcbiAgICBzdGF0dXM6ICdBU1NJR05FRCcsXHJcbiAgICBjcmVhdGVkQXQ6ICcyMDI2LTA5LTI0VDEwOjAwOjAwLjAwMFonLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgaWQ6ICdleC02JyxcclxuICAgIHBhdGllbnRJZDogJ3AtMycsXHJcbiAgICB0YXJnZXRJZDogJ3QtNicsXHJcbiAgICB0aXRsZTogJ0V2ZXJ5ZGF5IERpYWxvZ3VlOiBPcmRlcmluZyBhdCBDYWbDqScsXHJcbiAgICBpbnN0cnVjdGlvbnM6ICdQcmFjdGlzZSBzcGVha2luZyBhcyBpZiBvcmRlcmluZyBmcm9tIHRoZSBiYXJpc3RhLiBVc2UgY2xlYXIgYXJ0aWN1bGF0aW9uIG9uIG51bWJlcnMgYW5kIGdyZWV0aW5ncy4nLFxyXG4gICAgdHlwZTogJ1JPTEVfUExBWScsXHJcbiAgICBkaWZmaWN1bHR5OiAnSW50ZXJtZWRpYXRlJyxcclxuICAgIGxldmVsOiAnRXZlcnlkYXkgQ29udmVyc2F0aW9uJyxcclxuICAgIGNvbnRlbnQ6IHtcclxuICAgICAgcHJvbXB0OiAnSGVsbG8sIG1heSBJIHBsZWFzZSBoYXZlIHRocmVlIGN1cHMgb2YgaGVyYmFsIHRlYT8gVGhhbmsgeW91IScsXHJcbiAgICAgIHBob25ldGljOiAnTmF0dXJhbCBjb252ZXJzYXRpb25hbCBwYWNlJyxcclxuICAgICAgZXhhbXBsZVdvcmRzOiBbJ3RocmVlJywgJ3RoYW5rIHlvdScsICdwbGVhc2UnLCAndGVhJ10sXHJcbiAgICAgIHJlZmVyZW5jZVNlbnRlbmNlOiAnU3BlYWsgbmF0dXJhbGx5IHdpdGggcG9saXRlIGFuZCBjbGVhciBleHByZXNzaW9uLicsXHJcbiAgICB9LFxyXG4gICAgc3RhdHVzOiAnQVNTSUdORUQnLFxyXG4gICAgY3JlYXRlZEF0OiAnMjAyNi0wOS0yNVQxNzowMDowMC4wMDBaJyxcclxuICB9LFxyXG5dO1xyXG5cclxuZXhwb3J0IGNvbnN0IElOSVRJQUxfQVNTSUdOTUVOVFMgPSBbXHJcbiAge1xyXG4gICAgaWQ6ICdhcy0xJyxcclxuICAgIHBhdGllbnRJZDogJ3AtMScsXHJcbiAgICBleGVyY2lzZUlkOiAnZXgtMScsXHJcbiAgICBhc3NpZ25lZEF0OiAnMjAyNi0xMC0yNFQwOTowMDowMC4wMDBaJyxcclxuICAgIGR1ZURhdGU6ICcyMDI2LTExLTA1VDIzOjU5OjU5LjAwMFonLFxyXG4gICAgcmVwZXRpdGlvbnM6IDUsXHJcbiAgICBjb21wbGV0ZWRSZXBldGl0aW9uczogNSxcclxuICAgIHN0YXR1czogJ0NPTVBMRVRFRCcsXHJcbiAgfSxcclxuICB7XHJcbiAgICBpZDogJ2FzLTInLFxyXG4gICAgcGF0aWVudElkOiAncC0xJyxcclxuICAgIGV4ZXJjaXNlSWQ6ICdleC0yJyxcclxuICAgIGFzc2lnbmVkQXQ6ICcyMDI2LTEwLTI1VDA5OjAwOjAwLjAwMFonLFxyXG4gICAgZHVlRGF0ZTogJzIwMjYtMTEtMDZUMjM6NTk6NTkuMDAwWicsXHJcbiAgICByZXBldGl0aW9uczogNSxcclxuICAgIGNvbXBsZXRlZFJlcGV0aXRpb25zOiAzLFxyXG4gICAgc3RhdHVzOiAnSU5fUFJPR1JFU1MnLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgaWQ6ICdhcy0zJyxcclxuICAgIHBhdGllbnRJZDogJ3AtMycsXHJcbiAgICBleGVyY2lzZUlkOiAnZXgtNScsXHJcbiAgICBhc3NpZ25lZEF0OiAnMjAyNi0xMC0yNlQxMDowMDowMC4wMDBaJyxcclxuICAgIGR1ZURhdGU6ICcyMDI2LTExLTA3VDIzOjU5OjU5LjAwMFonLFxyXG4gICAgcmVwZXRpdGlvbnM6IDQsXHJcbiAgICBjb21wbGV0ZWRSZXBldGl0aW9uczogNCxcclxuICAgIHN0YXR1czogJ0NPTVBMRVRFRCcsXHJcbiAgfSxcclxuICB7XHJcbiAgICBpZDogJ2FzLTQnLFxyXG4gICAgcGF0aWVudElkOiAncC0zJyxcclxuICAgIGV4ZXJjaXNlSWQ6ICdleC02JyxcclxuICAgIGFzc2lnbmVkQXQ6ICcyMDI2LTEwLTI3VDExOjAwOjAwLjAwMFonLFxyXG4gICAgZHVlRGF0ZTogJzIwMjYtMTEtMDhUMjM6NTk6NTkuMDAwWicsXHJcbiAgICByZXBldGl0aW9uczogMyxcclxuICAgIGNvbXBsZXRlZFJlcGV0aXRpb25zOiAxLFxyXG4gICAgc3RhdHVzOiAnSU5fUFJPR1JFU1MnLFxyXG4gIH0sXHJcbl07XHJcblxyXG5leHBvcnQgY29uc3QgSU5JVElBTF9BVFRFTVBUUyA9IFtcclxuICB7XHJcbiAgICBpZDogJ2F0dC0xJyxcclxuICAgIHBhdGllbnRJZDogJ3AtMScsXHJcbiAgICBleGVyY2lzZUlkOiAnZXgtMScsXHJcbiAgICB0YXJnZXRJZDogJ3QtMScsXHJcbiAgICBhdWRpb0Jsb2JVcmw6IG51bGwsXHJcbiAgICByZWNvcmRpbmdEdXJhdGlvbjogMi44LFxyXG4gICAgdGFyZ2V0VGV4dDogJy/Kgy8nLFxyXG4gICAgdHJhbnNjcmlwdDogJ3NoaGhoJyxcclxuICAgIHJlY29nbml0aW9uRXZpZGVuY2U6ICdWb2ljZWxlc3Mgc2liaWxhbnQgZGV0ZWN0ZWQgd2l0aCBhZGVxdWF0ZSBmcmljYXRpdmUgZHVyYXRpb24gKGFwcHJveC4gMS4ycykuIENsZWFuIG9uc2V0LicsXHJcbiAgICBub3RlczogJ1RoZXJhcGlzdCBub3RlOiBTdGVhZHkgYWlyZmxvdyBtYWludGFpbmVkIHRocm91Z2hvdXQuJyxcclxuICAgIGNyZWF0ZWRBdDogJzIwMjYtMTAtMjZUMTU6MjA6MDAuMDAwWicsXHJcbiAgfSxcclxuICB7XHJcbiAgICBpZDogJ2F0dC0yJyxcclxuICAgIHBhdGllbnRJZDogJ3AtMScsXHJcbiAgICBleGVyY2lzZUlkOiAnZXgtMicsXHJcbiAgICB0YXJnZXRJZDogJ3QtMicsXHJcbiAgICBhdWRpb0Jsb2JVcmw6IG51bGwsXHJcbiAgICByZWNvcmRpbmdEdXJhdGlvbjogMi4xLFxyXG4gICAgdGFyZ2V0VGV4dDogJ1NoaXAnLFxyXG4gICAgdHJhbnNjcmlwdDogJ1NoaXAnLFxyXG4gICAgcmVjb2duaXRpb25FdmlkZW5jZTogJ0luaXRpYWwgL8qDLyBkZXRlY3RlZCB3aXRoIGNsZWFyIHRyYW5zaXRpb24gdG8gc2hvcnQgdm93ZWwgL8mqLyBhbmQgc3RvcCByZWxlYXNlIC9wLy4nLFxyXG4gICAgbm90ZXM6ICdGaXJzdCBhdHRlbXB0IHdhcyBzbGlnaHRseSBydXNoZWQ7IHNlY29uZCBhdHRlbXB0IGhhZCBjbGVhcmVyIGxpcCByb3VuZGluZy4nLFxyXG4gICAgY3JlYXRlZEF0OiAnMjAyNi0xMC0yOFQxNDoxMDowMC4wMDBaJyxcclxuICB9LFxyXG4gIHtcclxuICAgIGlkOiAnYXR0LTMnLFxyXG4gICAgcGF0aWVudElkOiAncC0xJyxcclxuICAgIGV4ZXJjaXNlSWQ6ICdleC0yJyxcclxuICAgIHRhcmdldElkOiAndC0yJyxcclxuICAgIGF1ZGlvQmxvYlVybDogbnVsbCxcclxuICAgIHJlY29yZGluZ0R1cmF0aW9uOiAyLjQsXHJcbiAgICB0YXJnZXRUZXh0OiAnU2hpcCcsXHJcbiAgICB0cmFuc2NyaXB0OiAnU2hpcCcsXHJcbiAgICByZWNvZ25pdGlvbkV2aWRlbmNlOiAnSGlnaCBhY291c3RpYyBjb250cmFzdCBiZXR3ZWVuIGluaXRpYWwgZnJpY2F0aXZlIGFuZCB2b3dlbCBmb3JtYW50IHBhdHRlcm4uJyxcclxuICAgIG5vdGVzOiAnUGF0aWVudCBub3RlZCBmZWVsaW5nIG1vcmUgY29uZmlkZW50IHdpdGggbGlwIHBvc2l0aW9uaW5nLicsXHJcbiAgICBjcmVhdGVkQXQ6ICcyMDI2LTEwLTI5VDE0OjMyOjAwLjAwMFonLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgaWQ6ICdhdHQtNCcsXHJcbiAgICBwYXRpZW50SWQ6ICdwLTMnLFxyXG4gICAgZXhlcmNpc2VJZDogJ2V4LTUnLFxyXG4gICAgdGFyZ2V0SWQ6ICd0LTUnLFxyXG4gICAgYXVkaW9CbG9iVXJsOiBudWxsLFxyXG4gICAgcmVjb3JkaW5nRHVyYXRpb246IDMuMSxcclxuICAgIHRhcmdldFRleHQ6ICdUaHJlZScsXHJcbiAgICB0cmFuc2NyaXB0OiAnVGhyZWUnLFxyXG4gICAgcmVjb2duaXRpb25FdmlkZW5jZTogJ0RlbnRhbCBmcmljYXRpdmUgL864LyBkZXRlY3RlZCB3aXRob3V0IHN1YnN0aXR1dGlvbiBvZiAvZi8gb3IgL3MvLicsXHJcbiAgICBub3RlczogJ0dvb2QgdG9uZ3VlIHBsYWNlbWVudCBvYnNlcnZlZCBvbiB2aWRlbyBjaGVjay4nLFxyXG4gICAgY3JlYXRlZEF0OiAnMjAyNi0xMC0yOVQxODowNTowMC4wMDBaJyxcclxuICB9LFxyXG5dO1xyXG4iXX0=
