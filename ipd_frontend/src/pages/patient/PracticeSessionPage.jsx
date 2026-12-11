@@ -12,10 +12,7 @@ import { exerciseService } from '../../services/exerciseService';
 import { targetService } from '../../services/targetService';
 import { assignmentService } from '../../services/assignmentService';
 import { attemptService } from '../../services/attemptService';
-<<<<<<< HEAD
 import { patientService } from '../../services/patientService';
-=======
->>>>>>> aa52cd6be43017eea85b92e3b033bc33873e5cc7
 import { analyzeRecording } from '../../services/speechService';
 import { mediaTime, recordingBrowserNotice } from '../../utils/speech';
 
@@ -36,11 +33,7 @@ export function PracticeSessionPage() {
   useEffect(() => {
     let cancelled = false;
     async function load() {
-<<<<<<< HEAD
       try { const resolvedPid = await patientService.resolvePatientId(patientId); const ex = await exerciseService.getExerciseById(id); if (ex.patientId && ex.patientId !== resolvedPid) throw new Error('This exercise is not available for the selected patient.'); const t = ex.targetId ? await targetService.getTargetById(ex.targetId) : null; const assignments = await assignmentService.getAssignmentsByPatient(resolvedPid); const assigned = assignments.find(a => a.id === assignmentId && a.exerciseId === id); if (assignmentId && !assigned) throw new Error('This assignment is not available for the selected patient.'); if (!cancelled) { setExercise(ex); setTarget(t); setAssignment(assigned || null); } }
-=======
-      try { const ex = await exerciseService.getExerciseById(id); if (ex.patientId !== patientId) throw new Error('This exercise is not available for the selected patient.'); const t = ex.targetId ? await targetService.getTargetById(ex.targetId) : null; const assignments = await assignmentService.getAssignmentsByPatient(patientId); const assigned = assignments.find(a => a.id === assignmentId && a.exerciseId === id); if (assignmentId && !assigned) throw new Error('This assignment is not available for the selected patient.'); if (!cancelled) { setExercise(ex); setTarget(t); setAssignment(assigned || null); } }
->>>>>>> aa52cd6be43017eea85b92e3b033bc33873e5cc7
       catch (e) { if (!cancelled) setError(e.message); }
       finally { if (!cancelled) setLoading(false); }
     } load(); return () => { cancelled = true; };
@@ -98,22 +91,12 @@ export function PracticeSessionPage() {
         {recorder.recordingState === 'requesting' && <p role="status">Waiting for microphone permission... <button type="button" className="text-[#5865E8] underline" onClick={recorder.resetRecording}>Cancel</button></p>}
         {recorder.recordingState === 'recording' && <><div aria-hidden="true" className="h-10 flex items-center justify-center gap-1">{Array.from({length:9},(_,i) => <span key={i} className="w-2 bg-[#DC5A65] rounded-full" style={{height: Math.max(10, recorder.audioLevel*(0.5+i%3/4))+'%'}} />)}</div><p role="status" className="font-mono text-[#DC5A65]">Recording {mediaTime(recorder.recordingDuration)} / 0:30</p><Button variant="danger" leftIcon={Square} onClick={recorder.stopRecording}>Stop Recording</Button></>}
         {recorder.recordingState === 'stopping' && <p role="status">Finishing recording...</p>}
-<<<<<<< HEAD
         {recorder.recordingState === 'stopped' && <><AudioPlayer src={recorder.audioUrl} durationSeconds={recorder.recordingDuration} title="Your recording" /><div className="flex flex-wrap justify-center gap-3"><Button variant="outline" disabled={saving} leftIcon={RotateCcw} onClick={again}>Record Again</Button><Button variant="secondary" isLoading={saving} onClick={submit}>{analysis ? 'Retry Save' : 'Submit for Analysis'}</Button></div><p className="text-xs text-[#687386]">Transcripts and word timings come directly from the speech analysis service.</p></>}
-=======
-        {recorder.recordingState === 'stopped' && <><AudioPlayer src={recorder.audioUrl} durationSeconds={recorder.recordingDuration} title="Your recording" /><div className="flex flex-wrap justify-center gap-3"><Button variant="outline" disabled={saving} leftIcon={RotateCcw} onClick={again}>Record Again</Button><Button variant="secondary" isLoading={saving} onClick={submit}>{analysis ? 'Retry Save' : 'Submit for Analysis'}</Button></div><p className="text-xs text-[#687386]">Only the backend response is used for transcripts and timings. No demo result is substituted.</p></>}
->>>>>>> aa52cd6be43017eea85b92e3b033bc33873e5cc7
         {phase === 'processing' && <div className="space-y-2"><p role="status" className="font-mono text-sm text-[#687386]">Elapsed: {mediaTime(elapsed)}</p>{elapsed >= 20 && <p className="text-xs text-[#687386]">Some recordings take longer. You can keep waiting or cancel; your recording remains available.</p>}<Button variant="outline" onClick={() => request.current?.abort()}>Cancel Analysis</Button></div>}
         {phase === 'saving' && <p role="status" className="text-sm text-[#687386]">Saving your actual analysis and recording locally...</p>}
       </div>}
       {saved && <div className="space-y-4"><CheckCircle2 className="mx-auto text-[#2BAE9B] w-10 h-10" /><p className="font-semibold">Analysis and recording saved for therapist review.</p>{assignment?.status === 'COMPLETED' && <p>Practice tasks finished. Completion does not indicate mastery.</p>}<div className="flex flex-wrap justify-center gap-3"><Button variant="outline" onClick={again}>Practise Again</Button><Button variant="secondary" onClick={() => navigate('/patient/history/' + saved.id)}>View Attempt Details</Button></div></div>}
     </Card>
-<<<<<<< HEAD
     {(phase === 'processing' || analysis || phase === 'error') && <SpeechAnalysisResults expectedText={prompt} analysis={analysis} audioSrc={saved ? saved.audioBlobUrl : recorder.audioUrl} recordingId={saved?.audioId} duration={analysis?.duration_seconds || recorder.recordingDuration} state={phase === 'processing' ? 'processing' : !analysis && phase === 'error' ? 'error' : 'completed'} errorMessage={error} />}
-=======
-    <p className="text-xs text-[#687386]">History and feedback are stored locally for this demonstration. Browser storage is not secure clinical record storage.</p>
-    {(phase === 'processing' || analysis || phase === 'error') && <SpeechAnalysisResults expectedText={prompt} analysis={analysis} audioSrc={saved ? saved.audioBlobUrl : recorder.audioUrl} recordingId={saved?.audioId} duration={analysis?.duration_seconds || recorder.recordingDuration} state={phase === 'processing' ? 'processing' : !analysis && phase === 'error' ? 'error' : 'completed'} errorMessage={error} />}
-    <Link className="text-xs text-[#5865E8] underline" to="/patient/results-preview">Preview labeled demo analysis results</Link>
->>>>>>> aa52cd6be43017eea85b92e3b033bc33873e5cc7
   </div>;
 }
